@@ -17,6 +17,11 @@ tmux set -t $SESSION_NAME pane-active-border-style fg=$STYLE,bg=$DIM
 tmux set -t $SESSION_NAME pane-border-style bg=$DIM
 tmux set -t $SESSION_NAME status-style bg=default,fg=default
 
+# Outer tmux starts active, so highlight it. A nested (ssh) one starts inactive.
+if [[ -z "$SSH_CONNECTION" && "$(tmux show -gv prefix)" == "M-z" ]]; then
+  tmux set -t $SESSION_NAME status-bg $STYLE
+fi
+
 tmux set-hook -t $SESSION_NAME after-new-window[0] \
   "set -t $SESSION_NAME pane-active-border-style fg=$STYLE"
 tmux set-hook -t $SESSION_NAME after-new-window[1] \
